@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  {{> header}}
+  <title>Sakila - {{movie.title}}</title>
+</head>
+<body>
+  {{> menu}}
+
+  <main class="container">
+    <h1>🎬 {{movie.title}}</h1>
+
+    <table class="table">
+      <tbody>
+        <tr>
+          <th>ID</th>
+          <td>{{movie.film_id}}</td>
+        </tr>
+        <tr>
+          <th>Títol</th>
+          <td>{{movie.title}}</td>
+        </tr>
+        <tr>
+          <th>Any</th>
+          <td>{{movie.release_year}}</td>
+        </tr>
+        <tr>
+          <th>Descripció</th>
+          <td>{{movie.description}}</td>
+        </tr>
+        <tr>
+          <th>Idioma</th>
+          <td>{{movie.language}}</td>
+        </tr>
+        <tr>
+          <th>Durada (min)</th>
+          <td>{{movie.length}}</td>
+        </tr>
+        <tr>
+          <th>Classificació</th>
+          <td>{{movie.rating}}</td>
+        </tr>
+        <tr>
+          <th>Actors</th>
+          <td>{{movie.actors}}</td>
+        </tr>
+        <tr>
+          <th>Categories</th>
+          <td>{{movie.categories}}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="actions">
+      <a href="/movieEdit/{{movie.film_id}}" class="btn btn-primary">✏️ Editar pel·lícula</a>
+      <a href="/movies" class="btn btn-secondary">← Tornar al llistat</a>
+    </div>
+  </main>
+
+  {{> footer}}
+</body>
+</html>

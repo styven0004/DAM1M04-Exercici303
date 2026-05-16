@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  {{> header}}
+  <title>Sakila - Editar Pel·lícula</title>
+</head>
+<body>
+  {{> menu}}
+
+  <main class="container">
+    <h1>✏️ Editar Pel·lícula</h1>
+
+    {{#if error}}
+      <div class="alert alert-error">❌ {{error}}</div>
+    {{/if}}
+
+    <form action="/editarPeli" method="POST">
+      <input type="hidden" name="film_id" value="{{movie.film_id}}">
+
+      <div class="form-group">
+        <label for="title">Títol *</label>
+        <input type="text" id="title" name="title" required maxlength="128"
+               value="{{movie.title}}" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="description">Descripció</label>
+        <textarea id="description" name="description" class="form-control" rows="3">{{movie.description}}</textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="release_year">Any de llançament</label>
+        <input type="number" id="release_year" name="release_year" min="1900" max="2099"
+               value="{{movie.release_year}}" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="language_id">Idioma *</label>
+        <select id="language_id" name="language_id" required class="form-control">
+          {{#each languages}}
+            <option value="{{language_id}}" {{#eq language_id ../movie.language_id}}selected{{/eq}}>{{name}}</option>
+          {{/each}}
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="length">Durada (minuts)</label>
+        <input type="number" id="length" name="length" min="1" max="600"
+               value="{{movie.length}}" class="form-control">
+      </div>
+
+      <div class="form-group">
+        <label for="rating">Classificació</label>
+        <select id="rating" name="rating" class="form-control">
+          <option value="G" {{#eq movie.rating "G"}}selected{{/eq}}>G</option>
+          <option value="PG" {{#eq movie.rating "PG"}}selected{{/eq}}>PG</option>
+          <option value="PG-13" {{#eq movie.rating "PG-13"}}selected{{/eq}}>PG-13</option>
+          <option value="R" {{#eq movie.rating "R"}}selected{{/eq}}>R</option>
+          <option value="NC-17" {{#eq movie.rating "NC-17"}}selected{{/eq}}>NC-17</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary">💾 Guardar canvis</button>
+        <a href="/movie/{{movie.film_id}}" class="btn btn-secondary">← Cancel·lar</a>
+      </div>
+    </form>
+
+    <hr>
+
+    <form action="/esborrarPeli" method="POST"
+          onsubmit="return confirm('Segur que vols esborrar la pel·lícula «{{movie.title}}»? Aquesta acció no es pot desfer.');">
+      <input type="hidden" name="film_id" value="{{movie.film_id}}">
+      <button type="submit" class="btn btn-danger">🗑️ Esborrar pel·lícula</button>
+    </form>
+  </main>
+
+  {{> footer}}
+</body>
+</html>
