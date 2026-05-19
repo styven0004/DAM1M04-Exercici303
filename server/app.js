@@ -121,7 +121,7 @@ app.get('/movies', async (req, res) => {
       LEFT JOIN film_actor fa ON fa.film_id = f.film_id
       LEFT JOIN actor a ON a.actor_id = fa.actor_id
       GROUP BY f.film_id
-      ORDER BY f.film_id
+      ORDER BY f.film_id DESC
       LIMIT 15;
     `);
 
